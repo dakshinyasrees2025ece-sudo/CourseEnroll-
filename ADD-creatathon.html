@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CourseEnroll+</title>
+  <style>
+    /* ===== GLOBAL STYLE ===== */
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0078ff, #00c6ff);
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      max-width: 900px;
+      width: 90%;
+    }
+
+    h1 {
+      text-align: center;
+      color: #0078ff;
+      margin-bottom: 20px;
+    }
+
+    /* ===== FORM GRID ===== */
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #f8f9fb;
+      border: 1px solid #e1e1e1;
+      padding: 20px;
+      border-radius: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h3 {
+      color: #0078ff;
+      border-bottom: 2px solid #0078ff;
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: #0078ff;
+    }
+
+    .course-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .course-item input {
+      transform: scale(1.2);
+    }
+
+    .total {
+      margin-top: 15px;
+      font-weight: 600;
+      color: #0078ff;
+    }
+
+    button {
+      grid-column: 1 / -1;
+      background: #0078ff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #005fcc;
+      transform: translateY(-2px);
+    }
+
+    /* ===== CONFIRMATION MESSAGE ===== */
+    #msg {
+      text-align: center;
+      font-weight: 600;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    /* ===== POPUP STYLE ===== */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 25px 40px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 400px;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .popup-content button {
+      background: #0078ff;
+      margin-top: 20px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CourseEnroll+</h1>
+    <form id="courseForm">
+      <!-- Student Info -->
+      <div class="card">
+        <h3>👩‍🎓 Student Info</h3>
+        <label>Name:</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label>Student ID:</label>
+        <input type="text" id="studentId" placeholder="Enter ID number" required>
+      </div>
+
+      <!-- Courses -->
+      <div class="card">
+        <h3>📚 Select Courses</h3>
+
+        <div class="course-item">
+          <input type="checkbox" class="course" value="3">
+          <span>Mathematics (3 credits)</span>
+        </div>
+        <div class="course-item">
+          <input type="checkbox" class="course" value="4">
+          <span>Computer Science (4 credits)</span>
+        </div>
+        <div class="course-item">
+          <input type="checkbox" class="course" value="2">
+          <span>English (2 credits)</span>
+        </div>
+        <div class="course-item">
+          <input type="checkbox" class="course" value="3">
+          <span>Physics (3 credits)</span>
+        </div>
+        <p class="total">Total Credits: <span id="totalCredits">0</span></p>
+      </div>
+
+      <!-- Schedule -->
+      <div class="card">
+        <h3>🗓️ Schedule</h3>
+        <label>Choose Day:</label>
+        <select id="day" required>
+          <option value="">Select</option>
+          <option>Monday</option>
+          <option>Tuesday</option>
+          <option>Wednesday</option>
+          <option>Thursday</option>
+          <option>Friday</option>
+        </select>
+
+        <label>Choose Time:</label>
+        <select id="time" required>
+          <option value="">Select</option>
+          <option>9:00 AM</option>
+          <option>11:00 AM</option>
+          <option>2:00 PM</option>
+          <option>4:00 PM</option>
+        </select>
+      </div>
+
+      <button type="submit">Register Now</button>
+    </form>
+    <p id="msg"></p>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h2>✅ Registration Successful!</h2>
+      <p id="popupText"></p>
+      <button id="closePopup">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== TOTAL CREDIT CALCULATION =====
+    const courses = document.querySelectorAll(".course");
+    const totalCredits = document.getElementById("totalCredits");
+
+    courses.forEach(course => {
+      course.addEventListener("change", () => {
+        let sum = 0;
+        courses.forEach(c => {
+          if (c.checked) sum += parseInt(c.value);
+        });
+        totalCredits.textContent = sum;
+      });
+    });
+
+    // ===== FORM VALIDATION + POPUP =====
+    const form = document.getElementById("courseForm");
+    const msg = document.getElementById("msg");
+    const popup = document.getElementById("popup");
+    const popupText = document.getElementById("popupText");
+    const closePopup = document.getElementById("closePopup");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const id = document.getElementById("studentId").value.trim();
+      const day = document.getElementById("day").value;
+      const time = document.getElementById("time").value;
+      const credits = parseInt(totalCredits.textContent);
+
+      if (!name || !id || !day || !time || credits === 0) {
+        msg.textContent = "⚠️ Please fill all fields and select at least one course.";
+        msg.style.color = "red";
+        return;
+      }
+
+      popupText.textContent = `${name} (ID: ${id}) has registered for ${credits} credits on ${day} at ${time}.`;
+      popup.style.display = "flex";
+    });
+
+    closePopup.addEventListener("click", () => {
+      popup.style.display = "none";
+      form.reset();
+      totalCredits.textContent = "0";
+      msg.textContent = "";
+    });
+  </script>
+</body>
+</html>
